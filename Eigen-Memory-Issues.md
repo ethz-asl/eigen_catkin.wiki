@@ -95,7 +95,7 @@ The use of a combination of the system Eigen and eigen_catkin means it is possib
 ##Mixed use of StdVector:
 
 Before C++11 how the memory alignment of `std::vector` was handled meant that it could not be used with Eigen types. To get around this Eigen defined its own `std::vector` in `Eigen/StdVector`. Since C++11 this is no longer needed and so most libraries do not use it.
-However, this can cause an issue as if `std::vector` has been used to hold an Eigen type before `Eigen/StdVector` is included. This will cause an error about partial specialization of `std::vector`. This issue is only present in Eigen versions before 3.3. 
+However, this causes an error complaining about the partial specialization of `std::vector` if `std::vector` has been used to hold an Eigen type before `Eigen/StdVector` is included. This issue is only present in Eigen versions before 3.3. 
 
 To solve it there are several options:
 * upgrade to a newer Eigen
