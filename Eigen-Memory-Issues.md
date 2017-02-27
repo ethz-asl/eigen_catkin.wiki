@@ -119,7 +119,7 @@ Some operations can cause Eigen to reallocate a matrix's memory, potentially cha
 
 Sometimes this issue can be subtle for example:
 
-`Eigen::MatrixXf mat(MatrixXd::Random(100,100));
+`Eigen::MatrixXf mat(MatrixXf::Random(100,100));
 mat = mat.block(0,0,50,50);`
 
 In the above example some of the elements of `mat` may obtain erroneous values as the operation overwrites some values before it reads from them. 
