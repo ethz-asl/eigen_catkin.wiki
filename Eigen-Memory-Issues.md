@@ -55,7 +55,7 @@ For example when two mismatched Eigen versions were used with manifold mapping t
 
 ##There are issues in non-Eigen elements / the program appears to defy the core principles of the C++ language:
 
-This covers everything from a non-Eigen variables changing its value between being read and written, to multiplying two variables causing an infinite loop. The behavior is usually highly dependent on the exact system.
+This covers everything from a non-Eigen variable changing its value between being read and written, to multiplying two variables causing an infinite loop. The behavior is usually highly dependent on the exact system.
 
 * **Most likely issue:** [mismatched Eigen versions](#mismatched-eigen-versions)
 * **Possible issues:** [memory misalignment](#memory-misalignment)
