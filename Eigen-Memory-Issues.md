@@ -83,7 +83,7 @@ Note: This issue appears very OS dependent, with OSX seeming the most robust to 
 Change to passing by reference and then make an internal copy if you need to modify things
 `void func(Eigen::Vector3f vec){ ...` -> `void func(const Eigen::Vector3f& vec_in){ Eigen::Vector3f vec = vec_in; ...`
 
-###Structs and Classes with Eigen variables need EIGEN_MAKE_ALIGNED_OPERATOR_NEW 
+###Structs and Classes with fixed size Eigen variables need EIGEN_MAKE_ALIGNED_OPERATOR_NEW 
 If you have a class or struct with a raw Eigen type as a variable (containers holding eigen types don't count) you must add the EIGEN_MAKE_ALIGNED_OPERATOR_NEW macro in the public part.
 
 `struct Foo{ Eigen::Vector3f vecA; Eigen::Vector3f vecB};` ->  `struct Foo{EIGEN_MAKE_ALIGNED_OPERATOR_NEW Eigen::Vector3f vecA; Eigen::Vector3f vecB}`;
