@@ -25,7 +25,7 @@ Chances are you are here because someone saw that you had one of the issues ment
 
 * **Chances are your code is currently very fragile:** Issues with alignment can be caused or solved simply by changing the order variables are declared in. Similarity issues with Eigen/StdVector can be caused by the ordering of includes. This means even the smallest cosmetic change can stop your code building or make it start segfaulting.
 
-* **There is a good chance that your code will work on a subtly different system:** Many alignment issues that do not cause problems on Ubuntu 14.04, immediately segfault things in Ubuntu 15.04.
+* **There is a good chance that your code won't work on a subtly different system:** Many alignment issues that do not cause problems on Ubuntu 14.04, immediately segfault things in Ubuntu 15.04.
 
 * **Your code might be broken in a way that has so far gone unnoticed:**
 For example when two mismatched Eigen versions were used with manifold mapping the only symptom was that a Boolean initialized to true would change its value to false.
