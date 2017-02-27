@@ -10,8 +10,8 @@ These two downsides combine to give a large range of subtle hard to track down b
 
 #TLDR
 * Never pass an eigen-type by value.
-* Always use [Eigen::aligned_allocator<T>](https://eigen.tuxfamily.org/dox/classEigen_1_1aligned__allocator.html) when using a fixed eigen-type with a std::container.
-* Use EIGEN_MAKE_ALIGNED_OPERATOR_NEW on classes/structs with fixed eigen-type elements.
+* Always use [Eigen::aligned_allocator<T>](https://eigen.tuxfamily.org/dox/classEigen_1_1aligned__allocator.html) when using a fixed size eigen-type with a std::container.
+* Use EIGEN_MAKE_ALIGNED_OPERATOR_NEW on classes/structs with fixed size eigen-type elements.
 * Be very careful when assigning to memory you are operating on.
 * Always check the matricies are the right size and their memory is correctly allocated.
 * Don't mix Eigen versions
@@ -107,9 +107,9 @@ To solve it there are several options:
 
 When compiled in release mode Eigen will happily perform such operations as
 
-`Eigen::MatrixXf mat_a(MatrixXd::Random(100,100));
-Eigen::MatrixXf mat_b(MatrixXd::Random(5,5));
-mat_a = mat_a * mat_b`
+    Eigen::MatrixXd mat_a(Eigen::MatrixXd::Random(100,100));
+    Eigen::MatrixXd mat_b(Eigen::MatrixXd::Random(5,5));
+    mat_a = mat_a * mat_b;
 
 Clearly the matrix sizes make this operation impossible and it is not clear what Eigen is actually doing, though for some matrix sizes this does not cause a segfault or any warnings / errors. This sort of thing can be difficult to spot when one matrix is a transpose of what it is meant to be.
 
