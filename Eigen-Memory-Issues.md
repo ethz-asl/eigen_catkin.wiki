@@ -10,8 +10,8 @@ These two downsides combine to give a large range of subtle hard to track down b
 
 #TLDR
 * Never pass an eigen-type by value.
-* Always use [Eigen::aligned_allocator< T >](https://eigen.tuxfamily.org/dox/classEigen_1_1aligned__allocator.html) when using a fixed eigen-type with a std::container.
-* Use EIGEN_MAKE_ALIGNED_OPERATOR_NEW on classes/structs with eigen elements.
+* Always use [Eigen::aligned_allocator<T>](https://eigen.tuxfamily.org/dox/classEigen_1_1aligned__allocator.html) when using a fixed eigen-type with a std::container.
+* Use EIGEN_MAKE_ALIGNED_OPERATOR_NEW on classes/structs with fixed eigen-type elements.
 * Be very careful when assigning to memory you are operating on.
 * Always check the matricies are the right size and their memory is correctly allocated.
 * Don't mix Eigen versions
