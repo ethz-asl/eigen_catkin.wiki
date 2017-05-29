@@ -42,7 +42,7 @@ For example, when two mismatched Eigen versions were used with manifold mapping 
 ## Segfaults/crashes
 
 * **Most likely issue:** [memory misalignment](#memory-misalignment)
-* **Possible issues:** [manual memory assignment](#manual-memory-assignment),  [incorrectly sized matrices](#incorrectly-sized-matrices) or [mismatched Eigen versions](#mismatched-eigen-versions)
+* **Possible issues:** [manual memory assignment](#manual-memory-assignment),  [incorrectly sized matrices](#incorrectly-sized-matrices), [mismatched Eigen versions](#mismatched-eigen-versions) or [mismatched build flags](#mismatched-build-flags)
 
 ## The contents of some/all of an Eigen Matrix is garbage
 
@@ -58,7 +58,7 @@ For example, when two mismatched Eigen versions were used with manifold mapping 
 This covers everything from a non-Eigen variable changing its value between being read and written, to multiplying two variables causing an infinite loop. The behavior is usually highly dependent on the exact system.
 
 * **Most likely issue:** [mismatched Eigen versions](#mismatched-eigen-versions)
-* **Possible issues:** [memory misalignment](#memory-misalignment)
+* **Possible issues:** [memory misalignment](#memory-misalignment) or [mismatched build flags](#mismatched-build-flags)
 
 # Possible underlying issues:
 
@@ -128,3 +128,12 @@ In the above example some of the elements of `mat` may obtain erroneous values a
 Behind the scenes Eigen stores all the matrix data in what is basically a raw c array. While this is usually handled internally, it is possible to access and manipulate this data directly. You can even create your own memory which an Eigen matrix can then use. However, as Eigen performs no checks that this memory is valid this can cause your program to segfault or have other ill defined behavior if the memory has not been allocated correctly.
 
 As an example of this, the graph optimization software g2o uses Eigen matrices to store the hessian of each vertex. However, while the hessians are created with the vertex, the matrix's internal data pointer is set to NULL until after the first optimization. This means that while operations such as `.cols()` are valid, attempting to access an element will cause a segfault.
+
+## Mismatched build flags:
+Eigen supports different kinds of vectorization instructions to speed up computations. Different vectorization instructions expect different alignment: e.g. SSE instructions work on 16-byte-aligned data whereas AVX instructions (supported in Eigen >=3.3) expects 32-byte-aligned data. These instructions are enabled with compiler flags named `-m*`: `-msse` would enable SSE instructions for the current program and `-mavx` enables AVX instructions. With `-march=native`, all instructions that are supported by your CPU are enabled.
+
+Linking programs together with different vectorization instructions enabled can lead to all kinds of weird segfaults. These segfaults are commonly caused by Eigen expecting a different alignment and using the wrong vectorization functions.
+
+Example: You're using Eigen 3.3 package is compiled with only `-msse` and linked against a package that was compiled with `-msse -mavx`. Now somewhere in your code, the program may segfault because it tries to use AVX instructions (which need 32-byte-aligned data) on your 16-byte-aligned matrices.
+
+To fix these issues, make sure that all your packages (including third-party libraries) are compiled with the same flags. Especially pay attention to the flags related to these vectorization instructions `-m*` or `-march`.
